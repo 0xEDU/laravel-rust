@@ -12,7 +12,7 @@ npm run dev          # Vite on :5173 (writes public/hot)
 cargo run            # http://127.0.0.1:8000
 ```
 
-While Vite runs, pages load their assets from it and are server-side rendered through it. For production:
+While Vite runs, pages load their assets from it. Set `INERTIA_SSR=true` in `.env` to also render pages on the server through Vite. For production with SSR enabled:
 
 ```bash
 npm run build:ssr                # public/build and bootstrap/ssr/app.js
@@ -32,10 +32,10 @@ The binary is also the console: `cargo run -- route:list` (add `--json` or `-v`)
 | `src/routes/api.rs` | API routes, prefixed with `/api` and stateless |
 | `src/http/handlers/` | Handlers: async functions, in a module per resource (`users::index`, `users::show`), where PHP Laravel has controller classes (`app/Http/Controllers`) |
 | `src/http/middleware/` | Middleware, including `HandleInertiaRequests`, which shares data with every page |
-| `resources/views/app.html` | The root view: the HTML document pages render in, with `@vite`, `@inertiaHead` and `@inertia` directives |
+| `resources/views/app.html` | The root view, with `vite(...)`, `inertia_head` and `inertia` inside MiniJinja's `{{ ... }}` expressions |
 | `resources/js/pages/` | Page components |
 | `public/` | Static files, served as-is |
-| `storage/framework/sessions/` | Session files, with the default `file` driver |
+| `storage/framework/sessions/` | Session files when using `SESSION_DRIVER=file`; the default `cookie` driver needs no storage |
 | `tests/` | Tests that send requests to the application |
 
 ## Features
@@ -88,7 +88,7 @@ async fn store(request: Request) -> laravel::Result<Redirect> {   // reads the b
     request.ip();
     request.cookie("theme");
     request.expects_json();
-    request.config().app.name;
+    request.session()?;                                         // in the `web` group
     // ..
 }
 ```
@@ -170,8 +170,9 @@ pub fn config(env: &Env) -> Session {
 config.set(Services { stripe_key: env.get("STRIPE_KEY").expect("STRIPE_KEY is required") });
 
 async fn checkout(services: Section<Services>) { /* services.stripe_key */ }
-request.config().section::<Services>();
-request.config().get::<Services>();                   // Option
+laravel::config().app.name;                           // from anywhere
+laravel::config().section::<Services>();
+laravel::config().get::<Services>();                  // Option
 ```
 
 ### Service container
@@ -252,7 +253,8 @@ middleware.replace(EncryptCookies::except(["theme"]));                    // not
 ### Sessions
 
 ```rust
-async fn store(session: Session) -> laravel::Result<Redirect> {
+async fn store(request: Request) -> laravel::Result<Redirect> {
+    let session = request.session()?;
     session.put("cart.items", vec![1, 2]);              // dot-notation keys
     session.get::<Vec<u64>>("cart.items");
     session.pull::<String>("coupon");
@@ -273,7 +275,7 @@ async fn store(session: Session) -> laravel::Result<Redirect> {
 }
 ```
 
-Drivers: `SESSION_DRIVER=file` (the default), `cookie` or `array`. `SESSION_ENCRYPT=true` encrypts them at rest.
+Drivers: `SESSION_DRIVER=cookie` (the default), `file` or `array`. Cookie sessions are always encrypted. `SESSION_ENCRYPT=true` also encrypts the other drivers' data at rest.
 
 ### Encryption
 

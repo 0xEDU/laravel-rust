@@ -4,11 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-/**
- * Write the dev server URL to `public/hot` while `vite` is running, so the
- * Rust server knows to load assets (and SSR) from the dev server instead of
- * the build manifest. This mirrors laravel-vite-plugin's hot file.
- */
+// Publish the dev server URL so Rust can find its assets and SSR endpoint.
 function hotFile(path = 'public/hot'): Plugin {
     const clean = () => fs.rmSync(path, { force: true });
 
