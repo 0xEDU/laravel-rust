@@ -1,0 +1,19 @@
+[package]
+name = "laravel-omega-skeleton"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Code refers to the application as `app`, whatever the project is called,
+# like PHP Laravel's `App` namespace: renaming the project only changes `[package]`.
+[lib]
+name = "app"
+
+[dependencies]
+laravel-omega = { path = "../laravel-omega" }
+laravel-omega-package = { path = "../laravel-omega-package" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
