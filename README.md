@@ -206,6 +206,7 @@ impl ServiceProvider for StripeServiceProvider {
 async fn checkout(stripe: Inject<Stripe>) { /* .. */ }    // in handlers
 request.service::<Stripe>();                               // in middleware
 laravel::service::<Stripe>();                                // anywhere else in a request
+app.service::<Stripe>().await;                               // in tests, from the application
 ```
 
 ### The context
