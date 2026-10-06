@@ -8,6 +8,9 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_config(config::configure)
         .with_commands(console::commands)
+        .with_events(|events, _| {
+            events.discover(env!("CARGO_CRATE_NAME"));
+        })
         .with_providers(|providers| {
             providers.add(laravel_omega_package::InspireServiceProvider);
         })
@@ -27,4 +30,31 @@ pub fn configure() -> ApplicationBuilder {
 
 pub fn create() -> Application {
     configure().create()
+}
+
+#[cfg(test)]
+mod tests {
+    use laravel::container::Inject;
+    use laravel::event::{self, Event, listener};
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    struct OrderPlaced(u64);
+    #[derive(Default)]
+    struct Orders(AtomicU64);
+
+    #[listener]
+    async fn record_order(event: Event<OrderPlaced>, orders: Inject<Orders>) {
+        orders.0.store(event.0, Ordering::SeqCst);
+    }
+
+    #[laravel::test]
+    async fn tagged_application_listeners_are_discovered() {
+        let app = crate::testing::configure()
+            .with_services(|services| {
+                services.instance(Orders::default());
+            })
+            .create();
+        app.scope(event::dispatch(OrderPlaced(42))).await.unwrap();
+        assert_eq!(app.resolve::<Orders>().await.0.load(Ordering::SeqCst), 42);
+    }
 }

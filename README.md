@@ -52,6 +52,8 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 | `src/main.rs` | Runs the application's console and server |
 | `src/app.rs` | Configures packages, services, routes, middleware and error handling |
 | `src/console/` | Application commands registered from `src/app.rs` |
+| `src/events/mod.rs` | Application event structs, grouped here or split into modules |
+| `src/listeners/mod.rs` | Tagged event listeners, grouped here or split into modules |
 | `src/config/` | Application configuration, including CORS settings |
 | `src/testing.rs` | Creates isolated applications for tests |
 | `src/routes/web.rs` | Web routes, with sessions, cookies, CSRF protection and Inertia |
@@ -67,6 +69,10 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 CORS settings live in `src/config/cors.rs`, with Laravel Classic's defaults.
 
 Add other [config files](../laravel-omega/docs/configuration.md#config-files) when `.env` and the defaults aren't enough. Register services directly in `src/app.rs`, or group them into [providers](../laravel-omega/docs/providers.md) as the application grows.
+
+## Events
+
+`src/app.rs` enables discovery of the application's `#[laravel::event::listener]` functions. Put listeners in compiled modules, such as `src/listeners/`, and declare those modules as usual. Events are plain structs; async listeners receive `Event<T>` and may take `Inject<T>` services. Dispatch with `laravel::event::dispatch(event).await?`, or use `dispatch_background(event)?` for work that may outlive the request. See [Events](../laravel-omega/docs/events.md).
 
 ## Building Your First Feature
 
