@@ -2,9 +2,8 @@ use laravel::console::{Console, clap};
 use laravel::container::Inject;
 use laravel_omega_package::Quotes;
 
-/// Display an inspiring quote.
 #[derive(clap::Parser)]
-#[command(name = "inspire")]
+#[command(name = "inspire", about = "Display an inspiring quote")]
 pub(super) struct Inspire;
 
 #[laravel::console::command]
