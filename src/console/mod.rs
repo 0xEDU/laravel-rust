@@ -1,5 +1,3 @@
-//! Application console commands.
-
 mod inspire;
 
 use laravel::config::Config;
