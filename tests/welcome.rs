@@ -9,7 +9,7 @@ async fn the_welcome_page_renders(app: Application) {
         .assert_inertia()
         .component("Welcome")
         .equals("laravelVersion", laravel::VERSION)
-        .has("name");
+        .equals("name", app.config().app.name.as_str());
 }
 
 #[laravel::test]
