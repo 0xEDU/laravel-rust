@@ -51,6 +51,7 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 | --- | --- |
 | `src/main.rs` | Runs the application's console and server |
 | `src/app.rs` | Configures packages, services, routes, middleware and error handling |
+| `src/config/` | Application configuration, including CORS settings |
 | `src/testing.rs` | Creates isolated applications for tests |
 | `src/routes/web.rs` | Web routes, with sessions, cookies, CSRF protection and Inertia |
 | `src/routes/api.rs` | Stateless API routes, prefixed with `/api` |
@@ -62,7 +63,9 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 | `storage/` | Files your application stores, in `storage/app`, logs and, when using `SESSION_DRIVER=file`, session files |
 | `tests/` | HTTP tests using the application's test client |
 
-A new app needs no config modules or service providers of its own. Add [config files](../laravel-omega/docs/configuration.md#config-files) when `.env` and the defaults aren't enough. Register services directly in `src/app.rs`, or group them into [providers](../laravel-omega/docs/providers.md) as the application grows.
+CORS settings live in `src/config/cors.rs`, with Laravel Classic's defaults.
+
+Add other [config files](../laravel-omega/docs/configuration.md#config-files) when `.env` and the defaults aren't enough. Register services directly in `src/app.rs`, or group them into [providers](../laravel-omega/docs/providers.md) as the application grows.
 
 ## Building Your First Feature
 
