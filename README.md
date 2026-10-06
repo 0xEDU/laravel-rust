@@ -57,7 +57,7 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 | `resources/views/app.html` | The HTML root view for Inertia pages |
 | `resources/js/pages/` | React page components |
 | `public/` | Static files and built assets |
-| `storage/` | Logs and, when using `SESSION_DRIVER=file`, session files |
+| `storage/` | Files your application stores, in `storage/app`, logs and, when using `SESSION_DRIVER=file`, session files |
 | `tests/` | HTTP tests using the application's test client |
 
 A new app needs no config modules or service providers of its own. Add [config files](../laravel-omega/docs/configuration.md#config-files) when `.env` and the defaults aren't enough. Register services directly in `src/app.rs`, or group them into [providers](../laravel-omega/docs/providers.md) as the application grows.

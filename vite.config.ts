@@ -48,5 +48,7 @@ export default defineConfig(({ command, isSsrBuild }) => ({
         strictPort: true,
         origin: 'http://localhost:5173',
         cors: true,
+        // The app writes to storage/ and Cargo to target/: neither is a change to the frontend.
+        watch: { ignored: ['**/storage/**', '**/target/**'] },
     },
 }));
