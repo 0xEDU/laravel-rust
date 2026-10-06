@@ -1,9 +1,9 @@
+use laravel::Application;
 use laravel::testing::MakesHttpRequests;
 
-#[tokio::test]
-async fn the_welcome_page_renders() {
-    app::create()
-        .get("/")
+#[laravel::test]
+async fn the_welcome_page_renders(app: Application) {
+    app.get("/")
         .await
         .assert_ok()
         .assert_inertia()
@@ -12,10 +12,9 @@ async fn the_welcome_page_renders() {
         .has("name");
 }
 
-#[tokio::test]
-async fn unknown_pages_render_the_error_page() {
-    app::create()
-        .get("/missing")
+#[laravel::test]
+async fn unknown_pages_render_the_error_page(app: Application) {
+    app.get("/missing")
         .await
         .assert_not_found()
         .assert_inertia()
