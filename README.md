@@ -1,10 +1,10 @@
 # Laravel Omega Application Skeleton
 
-Start a Laravel Omega application with [Inertia](../inertia-omega), React, TypeScript, Tailwind and Vite. The [framework guide](../laravel-omega/docs/README.md) explains the APIs; this README covers the starter's setup and layout.
+Start a Laravel Omega application with [Inertia](../inertia-omega), React, TypeScript, Tailwind and [Vite Plus](https://viteplus.dev/). The [framework guide](../laravel-omega/docs/README.md) explains the APIs; this README covers the starter's setup and layout.
 
 ## Setup
 
-For now, dependencies use sibling paths. Follow the [workspace setup](https://github.com/laravel/omega-workspace#setup) to clone the projects together. You'll need Rust 1.91 or later and Node.js 20.19+ on the 20.x line, or 22.12+.
+For now, dependencies use sibling paths. Follow the [workspace setup](https://github.com/laravel/omega-workspace#setup) to clone the projects together. You'll need Rust 1.91 or later and Node.js 22.18+ on the 22.x line, 24.11+ on the 24.x line, or 26+.
 
 From this directory:
 
@@ -16,17 +16,19 @@ npm install
 
 `key:generate` sets `APP_KEY`, which encrypts cookies and sessions. Keep `.env` out of source control.
 
-Start Vite and the application in separate terminals:
+The npm scripts use the project-local Vite Plus CLI, so no global installation is needed.
+
+Start Vite Plus and the application in separate terminals:
 
 ```bash
-npm run dev    # Vite on :5173
+npm run dev    # Vite Plus on :5173
 ```
 
 ```bash
 cargo run      # http://127.0.0.1:8000
 ```
 
-Vite writes its address to `public/hot`, and pages load assets from it while it runs. SSR is off by default; set `INERTIA_SSR=true` in `.env` to also render pages on the server through Vite.
+The [Laravel Vite plugin](https://github.com/laravel/vite-plugin) writes the dev server address to `public/hot`, and pages load assets from it while it runs. React edits use hot reloading; changes under `resources/views/` refresh the page. SSR is off by default; set `INERTIA_SSR=true` in `.env` to also render pages on the server through Vite.
 
 To rename the application, change `[package] name` in `Cargo.toml`. Keep `[lib] name = "app"`, so imports remain the same.
 
@@ -72,8 +74,11 @@ Start with [routing](../laravel-omega/docs/routing.md) and [handlers](../laravel
 cargo run -- route:list       # add --json or -v
 cargo run -- list
 cargo test
+npm run check
 npm run types:check
 npm run build:ssr
 ```
+
+`npm run check` checks frontend formatting, lint rules and TypeScript types. Use `npm run check:fix` to format files and apply lint fixes.
 
 Use `#[laravel::test]` for unit and application tests. Add an `app: Application` argument to get a fresh, booted application and use its helpers directly. Without arguments, it runs a plain sync or async unit test. Application tests use `src/testing.rs`, with a fresh encryption key and in-memory sessions, independently of `.env`. See [Testing](../laravel-omega/docs/testing.md) for examples and custom configuration.
