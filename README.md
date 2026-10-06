@@ -51,6 +51,7 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 | --- | --- |
 | `src/main.rs` | Runs the application's console and server |
 | `src/app.rs` | Configures packages, services, routes, middleware and error handling |
+| `src/console/` | Application commands registered from `src/app.rs` |
 | `src/config/` | Application configuration, including CORS settings |
 | `src/testing.rs` | Creates isolated applications for tests |
 | `src/routes/web.rs` | Web routes, with sessions, cookies, CSRF protection and Inertia |
@@ -61,7 +62,7 @@ See [deployment setup](../laravel-omega/docs/installation.md#running-in-producti
 | `resources/js/pages/` | React page components |
 | `public/` | Static files and built assets |
 | `storage/` | Files your application stores, in `storage/app`, logs and, when using `SESSION_DRIVER=file`, session files |
-| `tests/` | HTTP tests using the application's test client |
+| `tests/` | HTTP and console tests using the application's test clients |
 
 CORS settings live in `src/config/cors.rs`, with Laravel Classic's defaults.
 
@@ -76,11 +77,17 @@ Start with [routing](../laravel-omega/docs/routing.md) and [handlers](../laravel
 ```bash
 cargo run -- route:list       # add --json or -v
 cargo run -- list
+cargo run -- inspire
+cargo run -- help inspire
 cargo test
 npm run check
 npm run types:check
 npm run build:ssr
 ```
+
+Run `cargo run -q -- inspire` to print a random quote without Cargo's build messages.
+
+The `inspire` command in `src/console/inspire.rs` uses the package's `Quotes` service through `Inject<Quotes>`. Register your own commands in `src/console/mod.rs`; `src/app.rs` connects them to the existing application bootstrap with `with_commands`. Framework, package and application commands appear together in `list` and use the same help and typed argument parsing. See [Console Commands](../laravel-omega/docs/console.md) for arguments, options and command tests.
 
 `npm run check` checks frontend formatting, lint rules and TypeScript types. Use `npm run check:fix` to format files and apply lint fixes.
 

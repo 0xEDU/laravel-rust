@@ -2,11 +2,12 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia};
 
 use crate::http::middleware::HandleInertiaRequests;
-use crate::{config, routes};
+use crate::{config, console, routes};
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_config(config::configure)
+        .with_commands(console::commands)
         .with_providers(|providers| {
             providers.add(laravel_omega_package::InspireServiceProvider);
         })
