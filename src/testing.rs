@@ -1,5 +1,3 @@
-//! Application setup for `#[laravel::test]`.
-
 use laravel::Application;
 use laravel::config::Env;
 use laravel::crypt::{Cipher, Encrypter};
