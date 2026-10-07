@@ -72,7 +72,7 @@ Add other [config files](../laravel-omega/docs/configuration.md#config-files) wh
 
 ## Events
 
-`src/app.rs` enables discovery of the application's `#[laravel::event::listener]` functions. Put listeners in compiled modules, such as `src/listeners/`, and declare those modules as usual. Events are plain structs; async listeners receive `Event<T>` and may take `Inject<T>` services. Dispatch with `laravel::event::dispatch(event).await?`, or use `dispatch_background(event)?` for work that may outlive the request. See [Events](../laravel-omega/docs/events.md).
+Laravel Omega automatically discovers the application's `#[laravel::event::listener]` functions because its library is named `app`. Put listeners in compiled modules, such as `src/listeners/`, and declare those modules as usual. Events are plain structs; async listeners receive `Event<T>` and may take `Inject<T>` services. Dispatch with `laravel::event::dispatch(event).await?`, or use `dispatch_background(event)?` for work that may outlive the request. See [Events](../laravel-omega/docs/events.md).
 
 ## Building Your First Feature
 
