@@ -30,6 +30,7 @@ export default defineConfig({
     ]),
     server: {
         host: 'localhost',
+        proxy: { '/api': 'http://127.0.0.1:8000', '^/$': 'http://127.0.0.1:8000' },
         // The app writes to storage/ and Cargo to target/: neither is a change to the frontend.
         watch: { ignored: ['**/storage/**', '**/target/**'] },
     },
